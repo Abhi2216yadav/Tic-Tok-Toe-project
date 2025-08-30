@@ -1,0 +1,32 @@
+*{
+	margin: 0;
+	padding: 0;
+}
+
+body{
+	background-color: rgb(197, 222, 243);
+	text-align: center;
+}
+#btn{
+    height: 3rem;
+    width: 8rem;
+    background-color: rgb(73, 188, 250);
+    border-radius: 1rem;
+    font-size: 1.5rem;
+}
+p{
+    font-size: 5rem;
+    border-radius: 3rem;
+}
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('https://i0.wp.com/wiralfeed.wordpress.com/wp-content/uploads/2015/12/indian-flag-in-sky.jpg?fit=1200%2C675&ssl=1');
+    background-size: cover;
+    background-position: center;
+    filter: blur(15px);
+    transform: scale(1.08);
+    z-index: -1;
+    pointer-events: none;
+}

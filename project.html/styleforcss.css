@@ -1,0 +1,77 @@
+*{
+	margin: 0;
+	padding: 0;
+}
+
+body{
+	background-color: rgb(91, 172, 145);
+	text-align: center;
+	
+}
+/* Blurred background image for the entire page */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background-image: url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1920&auto=format&fit=crop');
+	background-size: cover;
+	background-position: center;
+	filter: blur(10px);
+	transform: scale(1.08);
+	z-index: -1;
+	pointer-events: none;
+  }
+.container{
+	height: 70vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.game{
+	height: 60vmin;
+	width: 60vmin;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 1.5vmin;
+}
+.box{
+	height: 18vmin;
+	width: 18vmin;
+	border-radius: 1rem;
+	border: none;
+	font-size: 4rem;
+	color: brown;
+	box-shadow: 0 0 1rem red(0, 0, 0, 0.3);
+}
+#reset-btn{
+    padding: 1rem;
+    font-size: 1.25rem;
+    background-color: rgb(26, 18, 65);
+    color: beige;
+    border-radius: 1rem;
+    border: none;
+}
+#new-btn{
+    padding: 1rem;
+    font-size: 1.25rem;
+    background-color: rgb(51, 18, 18);
+    color: antiquewhite;
+    border-radius: 1rem;
+    border: none;
+}
+.msg-container{
+    height: 100vmin;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4rem;
+}
+#msg{
+	color: aliceblue;
+	font-size: 5vmin;
+}
+.hide{
+    display: none;
+}

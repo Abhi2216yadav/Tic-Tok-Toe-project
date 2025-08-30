@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioSecure Farm Portal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="hackathon.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">← Back to Main Menu</button>
+            
+            <div class="language-selector">
+                <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" onclick="setLanguage('hi')">हिंदी</button>
+                <button class="lang-btn" onclick="setLanguage('bn')">বাংলা</button>
+                <button class="lang-btn" onclick="setLanguage('te')">తెలుగు</button>
+            </div>
+
+            <h1 id="main-title">🛡️ BioSecure Farm Portal</h1>
+            <p class="subtitle" id="main-subtitle">Comprehensive Biosecurity Management for Pig & Poultry Farms</p>
+            
+            <div class="alert-banner">
+                <span class="alert-icon">⚠️</span>
+                <div>
+                    <strong>Disease Alert:</strong> Avian Influenza reported in neighboring regions. Review your biosecurity protocols immediately.
+                </div>
+            </div>
+        </div>
+
+        <div id="main-menu">
+            <div class="main-nav">
+                <div class="nav-card" onclick="showSection('dashboard')">
+                    <span class="nav-card-icon">📊</span>
+                    <h3>Farm Dashboard</h3>
+                    <p>Monitor animal health, vaccination schedules, and veterinary visits.</p>
+                </div>
+
+                <div class="nav-card" onclick="showSection('risk-assessment')">
+                    <span class="nav-card-icon">🔍</span>
+                    <h3>Risk Assessment</h3>
+                    <p>Comprehensive risk evaluation tools customized for local epidemiological conditions and farm types.</p>
+                </div>
+
+                <div class="nav-card" onclick="showSection('training')">
+                    <span class="nav-card-icon">🎓</span>
+                    <h3>Training Modules</h3>
+                    <p>Interactive learning resources and best practices for pig and poultry biosecurity management.</p>
+                </div>
+
+                <div class="nav-card" onclick="showSection('compliance')">
+                    <span class="nav-card-icon">📋</span>
+                    <h3>Compliance Tracking</h3>
+                    <p>Track regulatory requirements and work toward disease-free compartment recognition.</p>
+                </div>
+
+                <div class="nav-card" onclick="showSection('alerts')">
+                    <span class="nav-card-icon">🚨</span>
+                    <h3>Disease Alerts</h3>
+                    <p>Real-time notifications and monitoring for disease outbreaks and biosecurity breaches.</p>
+                </div>
+
+                <div class="nav-card" onclick="showSection('records')">
+                    <span class="nav-card-icon">📁</span>
+                    <h3>Digital Records</h3>
+                    <p>Comprehensive record-keeping system for biosecurity protocols and farm management data.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="dashboard">
+            <div class="dashboard-card">
+                <h3>📊 Farm Health Overview</h3>
+                <div class="metric">
+                    <span>Overall Biosecurity Score</span>
+                    <span class="metric-value status-good">87/100</span>
+                </div>
+                <div class="metric">
+                    <span>Active Animals (Pigs)</span>
+                    <span class="metric-value">245</span>
+                </div>
+                <div class="metric">
+                    <span>Active Animals (Poultry)</span>
+                    <span class="metric-value">1,250</span>
+                </div>
+                <div class="metric">
+                    <span>Last Veterinary Visit</span>
+                    <span class="metric-value status-good">3 days ago</span>
+                </div>
+                <div class="metric">
+                    <span>Compliance Status</span>
+                    <span class="metric-value status-warning">Pending Review</span>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🎯 Recent Activities</h3>
+                <div class="metric">
+                    <span>Feed Quality Test</span>
+                    <span class="metric-value status-good">✅ Passed</span>
+                </div>
+                <div class="metric">
+                    <span>Disinfection Protocol</span>
+                    <span class="metric-value status-good">✅ Completed</span>
+                </div>
+                <div class="metric">
+                    <span>Visitor Log Updated</span>
+                    <span class="metric-value status-good">✅ Today</span>
+                </div>
+                <div class="metric">
+                    <span>Training Module</span>
+                    <span class="metric-value status-warning">⏳ In Progress</span>
+                </div>
+                <div class="metric">
+                    <span>Risk Assessment</span>
+                    <span class="metric-value status-danger">❌ Overdue</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="biosecurityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Assessment Section -->
+        <div id="risk-assessment" class="form-section">
+            <h2>🔍 Comprehensive Risk Assessment</h2>
+            <p>Complete this assessment to identify potential biosecurity risks and get customized recommendations.</p>
+            
+            <form id="risk-form">
+                <div class="form-group">
+                    <label>Farm Type</label>
+                    <select name="farmType" required>
+                        <option value="">Select farm type</option>
+                        <option value="pig">Pig Farm</option>
+                        <option value="poultry">Poultry Farm</option>
+                        <option value="mixed">Mixed Farm</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Farm Size (Number of Animals)</label>
+                    <input type="number" name="farmSize" placeholder="Enter total number of animals" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Geographic Location</label>
+                    <select name="location" required>
+                        <option value="">Select state/region</option>
+                        <option value="wb">West Bengal</option>
+                        <option value="od">Odisha</option>
+                        <option value="jh">Jharkhand</option>
+                        <option value="bi">Bihar</option>
+                        <option value="as">Assam</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Proximity to Other Farms (km)</label>
+                    <select name="proximity" required>
+                        <option value="">Select distance</option>
+                        <option value="<1">Less than 1 km</option>
+                        <option value="1-3">1-3 km</option>
+                        <option value="3-5">3-5 km</option>
+                        <option value=">5">More than 5 km</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Water Source</label>
+                    <select name="waterSource" required>
+                        <option value="">Select water source</option>
+                        <option value="municipal">Municipal Water</option>
+                        <option value="borewell">Borewell/Tubewell</option>
+                        <option value="surface">Surface Water (River/Pond)</option>
+                        <option value="mixed">Mixed Sources</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Feed Source</label>
+                    <select name="feedSource" required>
+                        <option value="">Select feed source</option>
+                        <option value="commercial">Commercial Feed</option>
+                        <option value="farm-made">Farm-made Feed</option>
+                        <option value="mixed">Mixed Sources</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Visitor Access Control</label>
+                    <select name="visitorControl" required>
+                        <option value="">Select control level</option>
+                        <option value="strict">Strict Control with Log</option>
+                        <option value="moderate">Moderate Control</option>
+                        <option value="minimal">Minimal Control</option>
+                        <option value="none">No Control</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">🔍 Analyze Risk</button>
+            </form>
+
+            <div id="risk-results" style="display: none; margin-top: 30px;">
+                <h3>Risk Assessment Results</h3>
+                <div id="risk-score"></div>
+                <div id="risk-recommendations"></div>
+            </div>
+        </div>
+
+        <!-- Training Section -->
+        <div id="training" class="form-section">
+            <h2>🎓 Interactive Training Modules</h2>
+            <p>Enhance your biosecurity knowledge with our comprehensive training programs.</p>
+
+            <div class="training-module">
+                <div class="module-header">
+                    <h3>🐷 Pig Farm Biosecurity Fundamentals</h3>
+                    <span class="module-progress">Progress: 60% Complete</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+                <div class="video-container">
+                    <div style="text-align: center; color: #666;">
+                        🎥 Video: Basic Biosecurity Principles<br>
+                        <small>Duration: 15 minutes</small>
+                    </div>
+                </div>
+                <p>Learn the fundamental principles of biosecurity including facility design, traffic flow, and personnel protocols.</p>
+                <button class="btn btn-primary">▶️ Continue Module</button>
+                <button class="btn btn-secondary">📄 Download Guide</button>
+            </div>
+
+            <div class="training-module">
+                <div class="module-header">
+                    <h3>🐔 Poultry Disease Prevention</h3>
+                    <span class="module-progress">Progress: 0% Complete</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="video-container">
+                    <div style="text-align: center; color: #666;">
+                        🎥 Video: Avian Influenza Prevention<br>
+                        <small>Duration: 20 minutes</small>
+                    </div>
+                </div>
+                <p>Comprehensive guide to preventing avian influenza and other common poultry diseases through effective biosecurity measures.</p>
+                <button class="btn btn-primary">▶️ Start Module</button>
+                <button class="btn btn-secondary">📄 Download Guide</button>
+            </div>
+
+            <div class="training-module">
+                <div class="module-header">
+                    <h3>🧼 Disinfection Protocols</h3>
+                    <span class="module-progress">Progress: 100% Complete ✅</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+                <div class="video-container">
+                    <div style="text-align: center; color: #666;">
+                        🎥 Video: Effective Disinfection Methods<br>
+                        <small>Duration: 12 minutes</small>
+                    </div>
+                </div>
+                <p>Master the art of farm disinfection with proper chemical selection, application methods, and timing protocols.</p>
+                <button class="btn btn-secondary">🔄 Review Module</button>
+                <button class="btn btn-primary">📜 Get Certificate</button>
+            </div>
+        </div>
+
+        <!-- Compliance Section -->
+        <div id="compliance" class="form-section">
+            <h2>📋 Compliance Tracking</h2>
+            <p>Monitor your compliance with regulatory requirements and work toward certifications.</p>
+
+            <div class="dashboard-card" style="margin-bottom: 20px;">
+                <h3>🎯 Compliance Status Overview</h3>
+                <div class="metric">
+                    <span>Basic Biosecurity Standards</span>
+                    <span class="metric-value status-good">✅ Compliant</span>
+                    <span class="compliance-badge badge-compliant">Certified</span>
+                </div>
+                <div class="metric">
+                    <span>Disease-Free Compartment</span>
+                    <span class="metric-value status-warning">⏳ In Progress</span>
+                    <span class="compliance-badge badge-pending">Under Review</span>
+                </div>
+                <div class="metric">
+                    <span>Export Certification</span>
+                    <span class="metric-value status-danger">❌ Not Compliant</span>
+                    <span class="compliance-badge badge-non-compliant">Requirements Pending</span>
+                </div>
+                <div class="metric">
+                    <span>Organic Certification</span>
+                    <span class="metric-value status-warning">⏳ Pending</span>
+                    <span class="compliance-badge badge-pending">Documentation Review</span>
+                </div>
+            </div>
+
+            <h3>📝 Compliance Checklist</h3>
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" checked>
+                    <span>✅ Perimeter fencing and controlled access points established</span>
+                </li>
+                <li>
+                    <input type="checkbox" checked>
+                    <span>✅ Visitor log and disinfection protocols implemented</span>
+                </li>
+                <li>
+                    <input type="checkbox" checked>
+                    <span>✅ Feed quality and source documentation maintained</span>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <span>⏳ Veterinary health monitoring program established</span>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <span>⏳ Waste management and disposal protocols implemented</span>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <span>❌ Emergency response and disease outbreak protocols documented</span>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <span>❌ Staff training and certification records maintained</span>
+                </li>
+            </ul>
+
+            <button class="btn btn-primary">📄 Generate Compliance Report</button>
+            <button class="btn btn-secondary">📧 Request Inspection</button>
+        </div>
+
+        <!-- Alerts Section -->
+        <div id="alerts" class="form-section">
+            <h2>🚨 Disease Alerts & Monitoring</h2>
+            <p>Stay informed about disease outbreaks and biosecurity threats in your region.</p>
+
+            <div class="alert-banner" style="background: linear-gradient(45deg, #ff4757, #ff3838);">
+                <span class="alert-icon">🔴</span>
+                <div>
+                    <strong>HIGH PRIORITY:</strong> Avian Influenza H5N1 confirmed 15km from your location. Implement enhanced biosecurity immediately.
+                </div>
+            </div>
+
+            <div class="alert-banner" style="background: linear-gradient(45deg, #ffa726, #ffb74d);">
+                <span class="alert-icon">🟡</span>
+                <div>
+                    <strong>MEDIUM PRIORITY:</strong> African Swine Fever reported in neighboring state. Review pig farm protocols.
+                </div>
+            </div>
+
+            <div class="alert-banner" style="background: linear-gradient(45deg, #26c6da, #00acc1);">
+                <span class="alert-icon">🔵</span>
+                <div>
+                    <strong>INFORMATION:</strong> New biosecurity guidelines published by Department of Animal Husbandry.
+                </div>
+            </div>
+
+            <h3>📊 Regional Disease Monitoring</h3>
+            <div class="chart-container">
+                <canvas id="diseaseChart"></canvas>
+            </div>
+
+            <h3>🔔 Alert Preferences</h3>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" checked> Email notifications
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" checked> SMS alerts for high-priority threats
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox"> Push notifications to mobile app
+                </label>
+            </div>
+
+            <button class="btn btn-primary">💾 Save Preferences</button>
+        </div>
+
+        <!-- Records Section -->
+        <div id="records" class="form-section">
+            <h2>📁 Digital Record Management</h2>
+            <p>Maintain comprehensive digital records of all biosecurity activities and farm operations.</p>
+
+            <div class="main-nav" style="margin-bottom: 30px;">
+                <div class="nav-card" onclick="showRecordType('visitors')">
+                    <span class="nav-card-icon">👥</span>
+                    <h3>Visitor Logs</h3>
+                    <p>Track all farm visitors and their compliance with biosecurity protocols.</p>
+                </div>
+
+                <div class="nav-card" onclick="showRecordType('health')">
+                    <span class="nav-card-icon">🩺</span>
+                    <h3>Health Records</h3>
+                    <p>Monitor animal health status, vaccinations, and veterinary visits.</p>
+                </div>
+
+                <div class="nav-card" onclick="showRecordType('feed')">
+                    <span class="nav-card-icon">🌾</span>
+                    <h3>Feed Records</h3>
+                    <p>Document feed sources, quality tests, and consumption tracking.</p>
+                </div>
+
+                <div class="nav-card" onclick="showRecordType('disinfection')">
+                    <span class="nav-card-icon">🧽</span>
+                    <h3>Disinfection Logs</h3>
+                    <p>Record all cleaning and disinfection activities with timestamps.</p>
+                </div>
+            </div>
+
+            <div id="visitor-records" class="record-section" style="display: none;">
+                <h3>👥 Visitor Log Management</h3>
+                <form id="visitor-form">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label>Visitor Name</label>
+                            <input type="text" name="visitorName" placeholder="Enter visitor name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Visit Date</label>
+                            <input type="date" name="visitDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Purpose</label>
+                            <select name="purpose" required>
+                                <option value="">Select purpose</option>
+                                <option value="veterinary">Veterinary Visit</option>
+                                <option value="feed">Feed Delivery</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="inspection">Official Inspection</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Temperature Check (°C)</label>
+                            <input type="number" name="temperature" step="0.1" placeholder="36.5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="disinfected" required>
+                            Visitor followed disinfection protocols
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">📝 Add Visitor Record</button>
+                </form>
+                <div id="visitor-list" class="mt-3"></div>
+            </div>
+
+            <div id="health-records" class="record-section" style="display: none;">
+                <h3>🩺 Animal Health Records</h3>
+                <form id="health-form">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label>Animal Type</label>
+                            <select name="animalType" required>
+                                <option value="">Select type</option>
+                                <option value="pig">Pig</option>
+                                <option value="poultry">Poultry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Animal ID/Batch</label>
+                            <input type="text" name="animalId" placeholder="Enter ID or batch number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Health Check Date</label>
+                            <input type="date" name="checkDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Veterinarian</label>
+                            <input type="text" name="veterinarian" placeholder="Dr. Name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Health Status</label>
+                        <select name="healthStatus" required>
+                            <option value="">Select status</option>
+                            <option value="healthy">Healthy</option>
+                            <option value="sick">Sick</option>
+                            <option value="quarantine">Under Quarantine</option>
+                            <option value="treatment">Under Treatment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea name="notes" rows="3" placeholder="Additional health observations..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🩺 Add Health Record</button>
+                </form>
+                <div id="health-list" class="mt-3"></div>
+            </div>
+
+            <div id="feed-records" class="record-section" style="display: none;">
+                <h3>🌾 Feed Management Records</h3>
+                <form id="feed-form">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label>Feed Type</label>
+                            <input type="text" name="feedType" placeholder="e.g., Starter, Grower, Finisher" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Supplier</label>
+                            <input type="text" name="supplier" placeholder="Supplier name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Date</label>
+                            <input type="date" name="deliveryDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity (kg)</label>
+                            <input type="number" name="quantity" placeholder="1000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quality Test Result</label>
+                        <select name="qualityTest" required>
+                            <option value="">Select result</option>
+                            <option value="passed">Passed</option>
+                            <option value="failed">Failed</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Batch Number</label>
+                        <input type="text" name="batchNumber" placeholder="Batch/Lot number">
+                    </div>
+                    <button type="submit" class="btn btn-primary">🌾 Add Feed Record</button>
+                </form>
+                <div id="feed-list" class="mt-3"></div>
+            </div>
+
+            <div id="disinfection-records" class="record-section" style="display: none;">
+                <h3>🧽 Disinfection Activity Logs</h3>
+                <form id="disinfection-form">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label>Area/Location</label>
+                            <input type="text" name="location" placeholder="e.g., Pig Pen 1, Entrance Gate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Disinfection Date</label>
+                            <input type="date" name="disinfectionDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" name="disinfectionTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Chemical Used</label>
+                            <input type="text" name="chemical" placeholder="Disinfectant name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Concentration (%)</label>
+                        <input type="number" name="concentration" step="0.1" placeholder="2.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Responsible Person</label>
+                        <input type="text" name="responsible" placeholder="Staff member name" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🧽 Add Disinfection Record</button>
+                </form>
+                <div id="disinfection-list" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="hackathon.js"></script>
+</body>
+</html>

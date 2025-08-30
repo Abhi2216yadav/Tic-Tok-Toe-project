@@ -1,0 +1,248 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #0f2027 0%, #232b3a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e0e6ed;
+  overflow-x: hidden;
+  flex-direction: column;
+}
+
+.government-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/5/5b/Emblem_of_India_%28gold%29.svg') center center/300px no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 12;
+  transition: opacity 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: fadeInBg 1.2s forwards;
+  
+}
+.government-bg.visible {
+  opacity: 2;
+  animation: fadeInBg 1.2s forwards;
+}
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 0.18; }
+}
+
+.header-bar, .tricolor-bar, .container, .satyamev {
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes animate {
+  from{
+    left: -30%;
+    color: #280404;
+  }
+  to{
+    left: 30%;
+    color: #05330a;
+  }
+}
+.reading-section, .charts-section {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.header-bar {
+  width: 100vw;
+  background: #0b5394;
+  color: #fff;
+  padding: 18px 0 14px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 8px 0 rgba(11, 83, 148, 0.08);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  animation-name: animate;
+  animation-duration: 4s;
+  animation-delay: 1s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.tricolor-bar {
+  width: 100vw;
+  height: 9px;
+  display: flex;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  z-index: 9;
+}
+.tricolor-bar .orange { background: #ff9933; flex: 1; }
+.tricolor-bar .white { background: #fff; flex: 1; }
+.tricolor-bar .green { background: #138808; flex: 1; }
+
+.container {
+  background: rgba(20, 30, 48, 0.98);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 20px;
+  padding: 40px 32px 32px 32px;
+  max-width: 400px;
+  width: 95vw;
+  margin: 100px auto 32px auto;
+  animation: fadeIn 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.container h2 {
+  text-align: center;
+  margin-bottom: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0b5394;
+  text-shadow: 0 2px 8px #0001;
+}
+.form-group {
+  margin-bottom: 22px;
+  position: relative;
+}
+.form-group input {
+  width: 100%;
+  padding: 14px 12px 14px 16px;
+  background: #f5f6fa;
+  border: 1px solid #062c3f;
+  border-radius: 8px;
+  color: #222;
+  font-size: 1rem;
+  outline: none;
+  transition: background 0.3s, box-shadow 0.3s, border 0.3s;
+  box-shadow: 0 2px 8px 0 rgba(44, 83, 100, 0.05);
+}
+.form-group input:focus {
+  background: #fff;
+  border: 1.5px solid #0b5394;
+  box-shadow: 0 0 0 2px #ff9933;
+}
+.form-group label {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  color: #607d8b;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  background: transparent;
+}
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 10px;
+  font-size: 0.85rem;
+  color: #0b5394;
+  background: #fff;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.submit-btn {
+  width: 100%;
+  padding: 14px 0;
+  background: linear-gradient(90deg, #0b5394 0%, #138808 100%);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px 0 rgba(44, 83, 100, 0.10);
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 10px;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  left: -75%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(79,195,247,0.3) 0%, rgba(44,83,100,0.1) 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+  z-index: 1;
+}
+.submit-btn:hover::before {
+  left: 120%;
+}
+.submit-btn:hover {
+  background: linear-gradient(90deg, #ff9933 0%, #0b5394 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+.submit-btn:active {
+  transform: scale(0.98);
+}
+.glow {
+  display: none;
+}
+@keyframes glowPulse {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+@media (max-width: 480px) {
+  .container {
+    width: 95vw;
+    padding: 24px 8vw 24px 8vw;
+  }
+  .header-bar {
+    font-size: 1.1rem;
+    padding: 12px 0 10px 0;
+  }
+  .tricolor-bar {
+    top: 44px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 18px 2vw;
+    width: 98vw;
+    max-width: 98vw;
+  }
+}
+.box-container{
+  justify-content: center;
+  align-items: center;
+}
+.box1{
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  text-align: center;
+}
+a{
+  color:white;
+}
+a:hover{
+  color: #ee6030;
+}
+.box2{
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  text-align: center;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Policy Info Portal</title>
+    <link rel="stylesheet" href="website.css">
+</head>
+<body>
+    <header>
+        <h1>Indian Policy Info Portal</h1>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#register">Register</a>
+        <a href="#policies">Indian Policies</a>
+    </nav>
+
+    <section id="home">
+        <div class="container">
+            <h2>Welcome to the Indian Policy Info Portal</h2>
+            <p>This website helps users register their details and explore various important Indian government policies.</p>
+        </div>
+    </section>
+
+    <section id="register">
+        <div class="container">
+            <h2>User Registration</h2>
+            <form id="userForm">
+                <input type="text" placeholder="Name" name="name" required />
+                <input type="text" placeholder="Contact Number" name="contact" required />
+                <input type="email" placeholder="Email Address" name="email" required />
+                <input type="password" placeholder="Password" name="password" required />
+                <button type="submit">Register</button>
+            </form>
+            <div id="message"></div>
+        </div>
+    </section>
+
+    <section id="policies">
+        <div class="container">
+            <h2>Important Indian Policies</h2>
+            <ul>
+                <li><strong>Digital India Mission</strong> - A campaign to transform India into a digitally empowered society and knowledge economy.</li>
+                <img class="policy-img" src=" https://www.digitalindiagov.in/wp-content/uploads/2020/09/DIW-i5.jpg" alt="Digital India" />
+                <li><strong>Swachh Bharat Abhiyan</strong> - A nationwide cleanliness campaign to improve sanitation and hygiene.</li>
+                <img class="policy-img" src="https://csrbox.org/company/proj_img/1634837871Swachchh-Bharat-Mission-kya-hai-1024x654.jpg" alt="">
+                <li><strong>Make in India</strong> - An initiative to encourage manufacturing in India and attract investments.</li>
+            </ul>
+           
+            <p>Explore more about Indian policies:
+                <a href="https://www.india.gov.in/my-government/schemes" target="_blank">Government Schemes</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Indian Policy Info Portal
+    </footer>
+
+    <script src="website.js"></script>
+</body>
+</html>
